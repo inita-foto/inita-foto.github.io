@@ -1,0 +1,23 @@
+---
+import { getCollection, render } from "astro:content";
+import Layout from "@/layouts/Layout.astro";
+
+// tells Astro which pages to build
+export async function getStaticPaths() {
+  const travelogies = await getCollection("travelog");
+  return travelogies.map((travelog) => ({
+    params: { id: travelog.id },   // fills [id] in the URL
+    props: { travelog },           // data passed to the page
+  }));
+}
+
+const { travelog } = Astro.props;
+const { Content } = await render(travelog);
+---
+<Layout>
+
+  <div class="grid gap-2 mx-auto px-10 py-5">
+      <h1 class="text-3xl font-bold text-center text-brand-500">{travelog.data.title}</h1>
+      <Content />
+  </div>
+</Layout>

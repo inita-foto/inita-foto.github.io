@@ -1,0 +1,18 @@
+---
+import { getCollection } from "astro:content";
+import Layout from "@/layouts/Layout.astro";
+import NavLink from "@/components/NavLink.astro";
+
+const stories = await getCollection("stories");
+stories.sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf()); // newest first
+---
+<Layout>
+  <div class="grid gap-2 mx-auto px-10 py-5">
+      <h1 class="text-3xl font-bold text-center">Historias</h1>
+      <ul>
+        {stories.map((story) => (
+          <li><NavLink href={`/stories/${story.id}`}>{story.data.title}</NavLink></li>
+        ))}
+      </ul>
+  </div>
+</Layout>

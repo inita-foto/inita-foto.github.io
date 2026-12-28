@@ -1,0 +1,11 @@
+---
+import NavLink from "./NavLink.astro";
+---
+<div class="flex justify-between gap-2 bg-prime px-10 py-5 border-b border-b-accent-2">
+    <NavLink href="/" class="text-brand-50 font-semibold text-2xl">El fotoblog más impresionante</NavLink>
+    <nav class="flex gap-2 md:gap-5">
+        <NavLink class="font-semibold text-lg text-light hover:text-accent-2 translate" href="/travelog">Travelog</NavLink>
+        <NavLink class="font-semibold text-lg text-light hover:text-accent-2 translate" href="/stories">Historias</NavLink>
+        <NavLink class="font-semibold text-lg text-light hover:text-accent-2 translate" href="/gallery">Galería</NavLink>
+    </nav>
+</div>

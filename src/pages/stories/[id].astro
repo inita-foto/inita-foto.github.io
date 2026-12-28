@@ -1,0 +1,22 @@
+---
+import { getCollection, render } from "astro:content";
+import Layout from "@/layouts/Layout.astro";
+
+// tells Astro which pages to build
+export async function getStaticPaths() {
+  const stories = await getCollection("stories");
+  return stories.map((story) => ({
+    params: { id: story.id },   // fills [id] in the URL
+    props: { story },           // data passed to the page
+  }));
+}
+
+const { story } = Astro.props;
+const { Content } = await render(story);
+---
+<Layout>
+    <div class="mx-auto grid md:px-10">
+        <h1 class="text-3xl text-light text-center font-bold py-5">{story.data.title}</h1>
+        <Content />
+  </div>
+</Layout>

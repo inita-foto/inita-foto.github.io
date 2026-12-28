@@ -1,0 +1,23 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import { withBasePath, isExternalLink } from "@/lib/withBasePath.js";
+
+interface Props extends HTMLAttributes<"a"> {
+  reload?: boolean;
+}
+
+const { href, reload, ...rest } = Astro.props;
+
+const pathname = withBasePath(href);
+const isExternal = isExternalLink(href);
+---
+
+<a
+  {...rest}
+  href={pathname}
+  target={isExternal ? "_blank" : undefined}
+  data-astro-reload={reload ? true : undefined}
+  rel={isExternal ? "noopener noreferrer" : undefined}
+  class="text-brand-900 underline underline-offset-2 hover:text-brand-600"
+  ><slot /></a
+>

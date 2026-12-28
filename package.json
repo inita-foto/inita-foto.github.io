@@ -12,6 +12,13 @@
     "astro": "astro"
   },
   "dependencies": {
-    "astro": "^7.5.2"
+    "@astrojs/check": "^0.9.12",
+    "@iconify-json/lucide": "^1.2.169",
+    "@tailwindcss/vite": "^4.3.5",
+    "astro": "^7.5.2",
+    "astro-icon": "^1.2.0",
+    "lucide": "^1.96.0",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^7.1.2"
   }
 }

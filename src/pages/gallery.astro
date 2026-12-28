@@ -1,0 +1,14 @@
+---
+import { Image } from "astro:assets";
+import Layout from "@/layouts/Layout.astro";
+
+const files = import.meta.glob("/src/assets/gallery/*.{jpg, JPG, jpeg,png,webp}", {
+  eager: true,
+});
+const images = Object.values(files).map((file) => file.default);
+---
+<Layout>
+  <div class="grid grid-cols-2 md:grid-cols-3 gap-2">
+    {images.map((img) => <Image src={img} alt="" width={600} />)}
+  </div>
+</Layout>
