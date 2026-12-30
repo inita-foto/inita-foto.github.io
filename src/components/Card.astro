@@ -15,10 +15,10 @@ interface Props {
 const { title, summary, url, icon, image } = Astro.props;
 ---
 <article
-  class="group relative flex-row md:flex-col h-full overflow-hidden rounded-xl border border-gray-200
-  border-t-4 border-t-accent-2 bg-white transition hover:-translate-y-1 hover:shadow-lg has-focus-visible:ring-2 has-focus-visible:ring-brand-800"
+  class="group relative flex-col h-full overflow-hidden rounded-md border border-gray-600
+  border-t-4 rounded-t-none border-t-accent-2 bg-white transition hover:-translate-y-1 hover:shadow-lg has-focus-visible:ring-2 has-focus-visible:ring-brand-800"
 >
-  <div class="relative w-28 shrink-0 overflow-hidden md:w-auto md:aspect-4/3">
+  <div class="relative shrink-0 overflow-hidden w-auto aspect-3/1 md:aspect-4/3">
     {typeof image === "string" ? (
         <img src={image} alt="" loading="lazy" class="absolute inset-0 h-full w-full object-cover transition duration-300 group-hover:scale-105" />
         ) : (

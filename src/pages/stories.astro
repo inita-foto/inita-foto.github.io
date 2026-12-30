@@ -9,7 +9,7 @@ const stories = await getCollection("stories");
 stories.sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf()); // newest first
 ---
 <Layout>
-  <div class="grid gap-5 mx-auto px-10 py-5">
+  <div class="grid gap-5 mx-auto px-3 md:px-10 py-5">
       <h1 class="text-3xl font-semi-bold text-light text-center">Истории</h1>
      <ul class="mx-auto grid w-full max-w-7xl gap-6 md:grid-cols-3">
       {stories.map((story) => (

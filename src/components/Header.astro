@@ -1,11 +1,80 @@
 ---
 import NavLink from "./NavLink.astro";
+
+const links = [
+  { href: "/travelog", label: "Пътешествия" },
+  { href: "/stories", label: "Истории" },
+  { href: "/gallery", label: "Галерия" },
+];
 ---
-<div class="flex justify-between gap-2 bg-gray-950 px-10 py-5 border-b border-b-accent-2">
-    <NavLink href="/" class="text-brand-50 font-semibold text-2xl">Фотоблог на Инита</NavLink>
-    <nav class="flex gap-2 md:gap-5">
-        <NavLink class="font-semibold text-lg text-light hover:text-accent-2 translate" href="/travelog">Пътешестрия</NavLink>
-        <NavLink class="font-semibold text-lg text-light hover:text-accent-2 translate" href="/stories">Истроии</NavLink>
-        <NavLink class="font-semibold text-lg text-light hover:text-accent-2 translate" href="/gallery">Галерия</NavLink>
-    </nav>
-</div>
+
+<header class="relative flex items-center justify-between gap-2 bg-gray-950 px-6 md:px-10 py-5 border-b border-b-accent-2">
+  <NavLink href="/" class="text-brand-50 font-semibold text-2xl">Фотоблог на Инита</NavLink>
+
+  <!-- Desktop menu -->
+  <nav class="hidden md:flex gap-5">
+    {links.map(({ href, label }) => (
+      <NavLink href={href} class="font-semibold text-lg text-light hover:text-accent-2 transition-colors">
+        {label}
+      </NavLink>
+    ))}
+  </nav>
+
+  <!-- Mobile menu button -->
+  <button
+    id="menu-button"
+    type="button"
+    class="group md:hidden inline-flex size-10 items-center justify-center rounded-lg text-brand-50 hover:bg-white/10"
+    aria-controls="mobile-menu"
+    aria-expanded="false"
+  >
+    <span class="sr-only">Меню</span>
+    <svg class="size-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+      <path class="group-aria-expanded:hidden" d="M4 6h16M4 12h16M4 18h16" />
+      <path class="hidden group-aria-expanded:block" d="M6 6l12 12M18 6L6 18" />
+    </svg>
+  </button>
+
+  <!-- Mobile dropdown -->
+  <nav
+    id="mobile-menu"
+    hidden
+    class="md:hidden absolute inset-x-0 top-full z-50 bg-gray-950 border-b border-b-accent-2 shadow-xl transition duration-200 starting:opacity-0 starting:-translate-y-2"
+  >
+    {links.map(({ href, label }) => (
+      <NavLink href={href} class="block px-6 py-4 font-semibold text-lg text-light border-t border-white/10 hover:bg-white/5 hover:text-accent-2">
+        {label}
+      </NavLink>
+    ))}
+  </nav>
+</header>
+
+<script>
+  function setMenu(open: boolean) {
+    const button = document.querySelector("#menu-button");
+    const menu = document.querySelector<HTMLElement>("#mobile-menu");
+    if (!button || !menu) return;
+
+    button.setAttribute("aria-expanded", String(open));
+    menu.hidden = !open;
+  }
+
+  document.addEventListener("click", (event) => {
+    const target = event.target as Element;
+    const button = target.closest("#menu-button");
+
+    if (button) {
+      setMenu(button.getAttribute("aria-expanded") !== "true");
+    } else if (!target.closest("#mobile-menu") || target.closest("a")) {
+      setMenu(false);
+    }
+  });
+
+  document.addEventListener("keydown", (event) => {
+    const button = document.querySelector<HTMLElement>("#menu-button");
+    if (event.key === "Escape" && button?.getAttribute("aria-expanded") === "true") {
+      setMenu(false);
+      button.focus();
+    }
+  });
+</script>
