@@ -4,6 +4,16 @@ backend:
   name: github
   repo: inita-foto/inita-foto.github.io
 
+media_libraries:
+  cloudinary:
+    config:
+      cloud_name: xjmsskev
+      api_key: "947152529125299"
+      default_transformations:
+        - - width: 2000
+            height: 2000
+            crop: limit
+            quality: auto
 media_folder: public/media
 public_folder: /media
 
