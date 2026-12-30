@@ -6,10 +6,10 @@ export default defineConfig({
 
    server: {
     port: 3000,
-    open: "inita",
+    open: true,
   },
+  site: "https://inita-foto.github.io",
   integrations: [icon() ],
-  base: "/inita",
   vite: {
     plugins: [tailwindcss()],
   },
