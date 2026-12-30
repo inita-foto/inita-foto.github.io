@@ -22,7 +22,7 @@ const { story } = Astro.props;
 const { Content } = await render(story);
 ---
 <Layout>
-    <div class="prose mx-auto grid md:px-10">
+    <div class="prose mx-auto grid md:px-10 prose-p:text-light prose-li:text-light">
         <h1 class="text-3xl text-light text-center font-bold py-5">{story.data.title}</h1>
         <Content />
         <div class="flow-root">
