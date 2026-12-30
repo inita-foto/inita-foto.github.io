@@ -8,6 +8,7 @@ const posts = (folder: string) =>
     schema: z.object({
       title: z.string(),
       date: z.coerce.date(),
+      cover: z.string().optional(),
     }),
   });
 

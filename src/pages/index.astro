@@ -1,6 +1,14 @@
 ---
 import Layout from "@/layouts/Layout.astro";
+import Card from "@/components/Card.astro"
+import cafe from "@/data/cafe.jpeg";
+import park from "@/data/park.jpg";
+import city from "@/data/city.jpg";
 ---
 <Layout>
-<p class="text-prime">some text</p>
+    <div class="mx-auto grid max-w-7xl gap-6 p-4 md:p-20 md:grid-cols-3">
+        <Card title="Истории" summary="Снимки с история или история със снимки" url="/stories" icon="lucide:book-open" image={cafe} />
+        <Card title="Пътешествия" summary="Истории за места в снимки и думи" url="/travelog" icon="lucide:map" image={park} />
+        <Card title="Галерия" summary="Разгледай снимките" url="/gallery" icon="lucide:images" image={city} />
+    </div>
 </Layout>

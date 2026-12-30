@@ -1,18 +1,26 @@
 ---
 import { getCollection } from "astro:content";
 import Layout from "@/layouts/Layout.astro";
-import NavLink from "@/components/NavLink.astro";
+import Card from "@/components/Card.astro";
+import { getCover } from "@/utils/cover.js";
+import defaultImage from "@/data/park.jpg";
 
 const stories = await getCollection("stories");
 stories.sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf()); // newest first
 ---
 <Layout>
-  <div class="grid gap-2 mx-auto px-10 py-5">
-      <h1 class="text-3xl font-bold text-center">Historias</h1>
-      <ul>
-        {stories.map((story) => (
-          <li><NavLink href={`/stories/${story.id}`}>{story.data.title}</NavLink></li>
-        ))}
-      </ul>
+  <div class="grid gap-5 mx-auto px-10 py-5">
+      <h1 class="text-3xl font-semi-bold text-light text-center">Истории</h1>
+     <ul class="mx-auto grid w-full max-w-7xl gap-6 md:grid-cols-3">
+      {stories.map((story) => (
+        <li>
+          <Card
+            url={`/stories/${story.id}`}
+            title={story.data.title}
+            image={getCover(story, defaultImage)}
+          />
+        </li>
+      ))}
+    </ul>
   </div>
 </Layout>

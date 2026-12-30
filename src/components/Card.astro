@@ -1,0 +1,44 @@
+---
+import NavLink from "./NavLink.astro";
+import { Icon } from "astro-icon/components";
+import { Image } from "astro:assets";
+import type { ImageMetadata } from "astro";
+
+interface Props {
+  title: string;
+  summary?: string;
+  url: string;
+  icon?: string;
+  image: ImageMetadata | string;
+}
+
+const { title, summary, url, icon, image } = Astro.props;
+---
+<article
+  class="group relative flex-row md:flex-col h-full overflow-hidden rounded-xl border border-gray-200
+  border-t-4 border-t-accent-2 bg-white transition hover:-translate-y-1 hover:shadow-lg has-focus-visible:ring-2 has-focus-visible:ring-brand-800"
+>
+  <div class="relative w-28 shrink-0 overflow-hidden md:w-auto md:aspect-4/3">
+    {typeof image === "string" ? (
+        <img src={image} alt="" loading="lazy" class="absolute inset-0 h-full w-full object-cover transition duration-300 group-hover:scale-105" />
+        ) : (
+        <Image src={image} alt="" width={600} class="absolute inset-0 h-full w-full object-cover transition duration-300 group-hover:scale-105" />
+    )}
+  </div>
+
+  <div class="flex min-w-0 flex-1 flex-col gap-1 p-3 md:gap-2 md:p-4">
+    <h2 class="flex items-center gap-2 text-lg font-semibold text-prime">
+      {icon && <Icon name={icon} aria-hidden="true" class="size-5" />}
+      <NavLink href={url}>
+        {title}
+        <span class="absolute inset-0 z-10"></span>
+      </NavLink>
+    </h2>
+
+    {summary && <p class="text-gray-700">{summary}</p>}
+
+    <span class="mt-auto flex items-center gap-1 text-sm font-medium text-prime/80" aria-hidden="true">
+      Виж <Icon name="lucide:arrow-right" class="size-4 transition group-hover:translate-x-1" />
+    </span>
+  </div>
+</article>

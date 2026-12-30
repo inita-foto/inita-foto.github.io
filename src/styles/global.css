@@ -1,7 +1,9 @@
 @import "tailwindcss";
-
+@import "@fontsource-variable/inter";
 
 @theme {
+  --font-sans: "Inter Variable", sans-serif;
+
   --color-prime: #341C1C;  /* dark coffee */
   --color-secondary: #720E07; /* purple red */
   --color-light: #DAD2D8; /* dust grey */

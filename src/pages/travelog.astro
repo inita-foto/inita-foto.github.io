@@ -1,18 +1,27 @@
 ---
 import { getCollection } from "astro:content";
 import Layout from "@/layouts/Layout.astro";
-import NavLink from "@/components/NavLink.astro";
+import Card from "@/components/Card.astro";
+import { getCover } from "@/utils/cover.js";
+import defaultImage from "@/data/park.jpg";
 
 const travelog = await getCollection("travelog");
 travelog.sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf()); // newest first
 ---
+
 <Layout>
-  <div class="grid gap-2 mx-auto px-10 py-5">
-      <h1 class="text-3xl font-bold text-center text-brand-500">Travelogias</h1>
-      <ul>
-        {travelog.map((story) => (
-          <li><NavLink href={`/travelog/${story.id}`}>{story.data.title}</NavLink></li>
-        ))}
-      </ul>
+  <div class="grid gap-5 mx-auto px-10 py-5">
+      <h1 class="text-3xl font-bold text-center">Пътувания в снимки</h1>
+     <ul class="mx-auto grid w-full max-w-7xl gap-6 md:grid-cols-3">
+      {travelog.map((story) => (
+        <li>
+          <Card
+            url={`/travelog/${story.id}`}
+            title={story.data.title}
+            image={getCover(story, defaultImage)}
+          />
+        </li>
+      ))}
+    </ul>
   </div>
 </Layout>
