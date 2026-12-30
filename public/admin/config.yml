@@ -3,6 +3,7 @@
 backend:
   name: github
   repo: inita-foto/inita-foto.github.io
+  skip_ci: true
 
 media_libraries:
   cloudinary:

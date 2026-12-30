@@ -3,7 +3,13 @@ name: Deploy to GitHub Pages
 on:
   push:
     branches: [main]
+  repository_dispatch:
+    types: [sveltia-cms-publish]
   workflow_dispatch:
+    
+concurrency:
+  group: pages
+  cancel-in-progress: false
 
 permissions:
   contents: read
