@@ -9,6 +9,15 @@ const posts = (folder: string) =>
       title: z.string(),
       date: z.coerce.date(),
       cover: z.string().optional(),
+      blocks: z.array(z.discriminatedUnion("type", [
+        z.object({ type: z.literal("text"), text: z.string() }),
+        z.object({
+          type: z.literal("photo"),
+          image: z.string(),
+          caption: z.string().optional(),
+          layout: z.enum(["full", "medium", "left", "right"]).default("medium"),
+        }),
+])).default([]),
     }),
   });
 

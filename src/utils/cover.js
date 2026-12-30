@@ -1,7 +1,7 @@
 export function getCover(entry, fallback) {
   // finds the first Markdown image: ![alt](url)
-  const firstInText = entry.body?.match(/!\[[^\]]*\]\(\s*<?([^)\s>]+)/)?.[1];
-  const url = entry.data.cover || firstInText;
+ const firstPhoto = entry.data.blocks?.find((b) => b.type === "photo")?.image;
+const url = entry.data.cover || firstPhoto || firstInText;
 
   if (!url) return fallback;
 

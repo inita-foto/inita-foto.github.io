@@ -1,8 +1,15 @@
 ---
 import { getCollection, render } from "astro:content";
 import Layout from "@/layouts/Layout.astro";
+import { marked } from "marked";
 
-// tells Astro which pages to build
+const layouts = {
+  full: "w-full",
+  medium: "mx-auto md:w-2/3",
+  left: "md:float-left md:w-1/2 md:mr-6",
+  right: "md:float-right md:w-1/2 md:ml-6",
+};
+
 export async function getStaticPaths() {
   const stories = await getCollection("stories");
   return stories.map((story) => ({
@@ -15,8 +22,20 @@ const { story } = Astro.props;
 const { Content } = await render(story);
 ---
 <Layout>
-    <div class="mx-auto grid md:px-10">
+    <div class="prose mx-auto grid md:px-10">
         <h1 class="text-3xl text-light text-center font-bold py-5">{story.data.title}</h1>
         <Content />
+        <div class="flow-root">
+          {story.data.blocks.map((block) =>
+            block.type === "text" ? (
+              <div set:html={marked.parse(block.text)} />
+            ) : (
+              <figure class={layouts[block.layout]}>
+                <img src={block.image} alt={block.caption ?? ""} loading="lazy" class="w-full" />
+                {block.caption && <figcaption>{block.caption}</figcaption>}
+              </figure>
+            )
+          )}
+        </div>
   </div>
 </Layout>

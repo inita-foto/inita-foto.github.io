@@ -28,7 +28,26 @@ collections:
       - { label: Title, name: title, widget: string }
       - { label: Date, name: date, widget: datetime, type: date }
       - { label: Cover photo, name: cover, widget: image, required: false }
-      - { label: Body, name: body, widget: richtext }
+      - label: Content
+        name: blocks
+        widget: list
+        types:
+          - label: Text
+            name: text
+            widget: object
+            fields:
+              - { label: Text, name: text, widget: richtext }
+          - label: Photo
+            name: photo
+            widget: object
+            fields:
+              - { label: Photo, name: image, widget: image }
+              - { label: Caption, name: caption, widget: string, required: false }
+              - label: Layout
+                name: layout
+                widget: select
+                default: medium
+                options: [full, medium, left, right]
 
   - name: travelog
     label: Travelog

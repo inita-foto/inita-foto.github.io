@@ -10,3 +10,9 @@
   --color-accent-1: #F26419;    /* orange */
   --color-accent-2: #F6AE2D;  /* mustard yellow */
 }
+
+.prose img {
+  max-height: 70vh;
+  width: auto;
+  margin-inline: auto;
+}
