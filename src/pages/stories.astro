@@ -18,6 +18,7 @@ stories.sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf()); // newest
             url={`/stories/${story.id}`}
             title={story.data.title}
             image={getCover(story, defaultImage)}
+            date={story.data.date}
           />
         </li>
       ))}

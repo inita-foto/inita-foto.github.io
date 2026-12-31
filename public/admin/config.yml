@@ -59,6 +59,26 @@ collections:
       - { label: Date, name: date, widget: datetime, type: date }
       - { label: Body, name: body, widget: richtext }
       - { label: Cover photo, name: cover, widget: image, required: false }
+      - label: Content
+        name: blocks
+        widget: list
+        types:
+          - label: Text
+            name: text
+            widget: object
+            fields:
+              - { label: Text, name: text, widget: richtext }
+          - label: Photo
+            name: photo
+            widget: object
+            fields:
+              - { label: Photo, name: image, widget: image }
+              - { label: Caption, name: caption, widget: string, required: false }
+              - label: Layout
+                name: layout
+                widget: select
+                default: medium
+                options: [full, medium, left, right]
 
   - name: gallery
     label: Gallery
@@ -78,4 +98,4 @@ collections:
               name: tags
               widget: select
               multiple: true
-              options: [animals, nature, city]
+              options: [флора, фауна, градски, селси, планина, вода, въздух, огън, хора]

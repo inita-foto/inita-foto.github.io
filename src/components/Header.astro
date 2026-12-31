@@ -2,19 +2,19 @@
 import NavLink from "./NavLink.astro";
 
 const links = [
-  { href: "/travelog", label: "Пътешествия" },
-  { href: "/stories", label: "Истории" },
+    { href: "/stories", label: "Истории" },
+    { href: "/travelog", label: "Пътешествия" },
   { href: "/gallery", label: "Галерия" },
 ];
 ---
 
-<header class="relative flex items-center justify-between gap-2 bg-gray-950 px-6 md:px-10 py-5 border-b border-b-accent-2">
+<header class="relative flex items-center justify-between gap-2 bg-gray-950 px-6 md:px-10 py-5 border-b border-b-accent">
   <NavLink href="/" class="text-brand-50 font-semibold text-2xl">Фотоблог на Инита</NavLink>
 
   <!-- Desktop menu -->
   <nav class="hidden md:flex gap-5">
     {links.map(({ href, label }) => (
-      <NavLink href={href} class="font-semibold text-lg text-light hover:text-accent-2 transition-colors">
+      <NavLink href={href} class="font-semibold text-lg text-light hover:text-accent transition-colors">
         {label}
       </NavLink>
     ))}
@@ -39,10 +39,10 @@ const links = [
   <nav
     id="mobile-menu"
     hidden
-    class="md:hidden absolute inset-x-0 top-full z-50 bg-gray-950 border-b border-b-accent-2 shadow-xl transition duration-200 starting:opacity-0 starting:-translate-y-2"
+    class="md:hidden absolute inset-x-0 top-full z-50 bg-gray-950 border-b border-b-accent shadow-xl transition duration-200 starting:opacity-0 starting:-translate-y-2"
   >
     {links.map(({ href, label }) => (
-      <NavLink href={href} class="block px-6 py-4 font-semibold text-lg text-light border-t border-white/10 hover:bg-white/5 hover:text-accent-2">
+      <NavLink href={href} class="block px-6 py-4 font-semibold text-lg text-light border-t border-white/10 hover:bg-white/5 hover:text-accent">
         {label}
       </NavLink>
     ))}

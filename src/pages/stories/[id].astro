@@ -19,11 +19,10 @@ export async function getStaticPaths() {
 }
 
 const { story } = Astro.props;
-const { Content } = await render(story);
 ---
 <Layout>
-    <div class="prose mx-auto grid px-2 md:px-10 prose-p:text-light prose-li:text-light">
-        <h1 class="text-3xl text-light text-center font-bold py-5">{story.data.title}</h1>
+   <div class="prose prose-invert max-w-4xl mx-auto grid px-2 md:px-10">
+      <h1 class="text-3xl text-center font-bold py-5">{story.data.title}</h1>
         <div class="flow-root">
           {story.data.blocks.map((block) =>
             block.type === "text" ? (

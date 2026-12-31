@@ -8,8 +8,7 @@
   --color-prime: #341C1C;  /* dark coffee */
   --color-secondary: #720E07; /* purple red */
   --color-light: #DAD2D8; /* dust grey */
-  --color-accent-1: #F26419;    /* orange */
-  --color-accent-2: #F6AE2D;  /* mustard yellow */
+  --color-accent: #F6AE2D;  /* mustard yellow */
 }
 
 .prose img {
