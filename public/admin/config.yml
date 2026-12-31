@@ -28,6 +28,12 @@ collections:
       - { label: Title, name: title, widget: string }
       - { label: Date, name: date, widget: datetime, type: date }
       - { label: Cover photo, name: cover, widget: image, required: false }
+      - label: Tags
+        name: tags
+        multiple: true 
+        widget: select
+        required: false
+        options: &topics [флора, фауна, градски, селски, планина, вода, въздух, огън, хора]
       - label: Content
         name: blocks
         widget: list
@@ -59,6 +65,12 @@ collections:
       - { label: Date, name: date, widget: datetime, type: date }
       - { label: Body, name: body, widget: richtext }
       - { label: Cover photo, name: cover, widget: image, required: false }
+      - label: Tags
+        name: tags
+        multiple: true 
+        widget: select
+        required: false
+        options: *topics
       - label: Content
         name: blocks
         widget: list
@@ -98,4 +110,4 @@ collections:
               name: tags
               widget: select
               multiple: true
-              options: [флора, фауна, градски, селси, планина, вода, въздух, огън, хора]
+              options: *topics

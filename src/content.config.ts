@@ -9,6 +9,7 @@ const posts = (folder: string) =>
       title: z.string(),
       date: z.coerce.date(),
       cover: z.string().optional(),
+      tags: z.array(z.string()).default([]),
       blocks: z.array(z.discriminatedUnion("type", [
         z.object({ type: z.literal("text"), text: z.string() }),
         z.object({
