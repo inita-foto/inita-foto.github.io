@@ -1,0 +1,27 @@
+---
+import { Icon } from "astro-icon/components";
+
+interface Props {
+  title: string;
+}
+const { title } = Astro.props;
+
+const pageUrl = new URL(Astro.url.pathname, Astro.site).href;
+const url = encodeURIComponent(pageUrl);
+const text = encodeURIComponent(title);
+
+const links = [
+  { name: "Facebook", icon: "simple-icons:facebook", href: `https://www.facebook.com/sharer/sharer.php?u=${url}` },
+  { name: "X", icon: "simple-icons:x", href: `https://twitter.com/intent/tweet?url=${url}&text=${text}` },
+  { name: "WhatsApp", icon: "simple-icons:whatsapp", href: `https://wa.me/?text=${text}%20${url}` },
+  { name: "Viber", icon: "simple-icons:viber", href: `viber://forward?text=${text}%20${url}` },
+];
+---
+<div class="not-prose flex items-center justify-center gap-4 py-6">
+  <span>Сподели:</span>
+  {links.map((link) => (
+    <a href={link.href} target="_blank" rel="noopener noreferrer" aria-label={`Сподели във ${link.name}`} class="hover:text-accent-2">
+      <Icon name={link.icon} class="size-6" aria-hidden="true" />
+    </a>
+  ))}
+</div>

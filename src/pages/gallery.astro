@@ -14,9 +14,13 @@ const topics = [...new Set(photos.flatMap((p) => p.tags ?? []))].sort();
 const thumb = (url: string) => url.replace("/upload/", "/upload/c_limit,w_600,q_auto,f_auto/");
 ---
 <Layout>
+    <div class="grid gap-5 max-w-7xl mx-auto px-3 md:px-10 py-5">
+      <h1 class="text-3xl font-semi-bold text-light text-center">Галерия</h1>
+
   <div class="flex gap-2 p-4">
     {["all", ...topics].map((topic) => (
-      <button class="border px-3 py-1 rounded aria-pressed:bg-black aria-pressed:text-white"
+      <button 
+        class="rounded-full border border-gray-600 px-3 py-1 text-sm text-gray-100 aria-pressed:bg-gray-100 aria-pressed:text-gray-900"
         data-filter={topic} aria-pressed={topic === "all" ? "true" : "false"}>
         {topic}
       </button>
@@ -26,9 +30,11 @@ const thumb = (url: string) => url.replace("/upload/", "/upload/c_limit,w_600,q_
   <div class="grid grid-cols-2 md:grid-cols-3 gap-2">
     {photos.map((p) => (
       <figure data-tags={(p.tags ?? []).join(" ")}>
-        <img src={thumb(p.image)} alt={p.alt} loading="lazy" />
+        <img src={thumb(p.image)} alt={p.alt} loading="lazy"
+        class="border-4 border-black" />
       </figure>
     ))}
+  </div>
   </div>
 </Layout>
 

@@ -25,6 +25,7 @@ const tags = [...new Set(travelog.flatMap((s) => s.data.tags))]
             url={`/travelog/${story.id}`}
             title={story.data.title}
             image={getCover(story, defaultImage)}
+            date={story.data.date}
           />
         </li>
       ))}

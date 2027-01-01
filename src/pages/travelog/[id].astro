@@ -3,6 +3,7 @@ import { getCollection, render } from "astro:content";
 import Layout from "@/layouts/Layout.astro";
 import { marked } from "marked";
 import { formatDate } from "@/utils/date";
+import ShareLinks from "@/components/ShareLinks.astro";
 const layouts = {
   full: "w-full",
   medium: "mx-auto md:w-2/3",
@@ -21,32 +22,44 @@ export async function getStaticPaths() {
 const { travelog } = Astro.props;
 ---
 
-<Layout>
-   <div class="prose prose-invert max-w-4xl mx-auto grid p-2 md:p-10">
-     <time datetime={travelog.data.date.toISOString().slice(0, 10)}>{formatDate(travelog.data.date)}</time>
+<Layout title={travelog.data.title} image={travelog.data.cover}>
+   <div class="max-w-4xl mx-auto grid p-2 md:p-10">
+    <div class="md:flex justify-between items-center">
+      <time datetime={travelog.data.date.toISOString().slice(0, 10)}>{formatDate(travelog.data.date)}</time>
+      <ShareLinks title={travelog.data.title}></ShareLinks>
+    </div> 
     
     {travelog.data.cover &&  (
-      <img src={travelog.data.cover} alt=""class="w-full aspect-video object-cover rounded-sm" />
+      <img src={travelog.data.cover} alt=""
+      class="w-full aspect-video object-cover rounded-sm rounded-br-none" />
+      
     )}
     {travelog.data.tags?.length > 0 && (
       <ul class="not-prose flex flex-wrap justify-end gap-2">
         {travelog.data.tags.map((t) => (
-          <li class="rounded-full bg-gray-700 px-3 py-1 text-sm text-gray-100">{t}</li>
+          <li>
+            <a href={`/travelog?tag=${encodeURIComponent(t)}`} 
+            class="rounded-bl-sm rounded-br-sm bg-gray-700 px-3 py-1 text-sm text-gray-100">
+              {t}
+            </a>
+          </li>
         ))}
       </ul>
     )}  
-    <h1 class="text-3xl text-center font-bold py-5">{travelog.data.title}</h1>
-        <div class="flow-root">
-          {travelog.data.blocks.map((block) =>
-            block.type === "text" ? (
-              <div set:html={marked.parse(block.text)} />
-            ) : (
-              <figure class={layouts[block.layout]}>
-                <img src={block.image} alt={block.caption ?? ""} loading="lazy" class="w-full" />
-                {block.caption && <figcaption>{block.caption}</figcaption>}
-              </figure>
-            )
-          )}
-        </div>
+    <div class="prose prose-invert mx-auto max-w-5xl">
+      <h1 class="text-3xl text-center font-bold py-5">{travelog.data.title}</h1>
+          <div class="flow-root">
+            {travelog.data.blocks.map((block) =>
+              block.type === "text" ? (
+                <div set:html={marked.parse(block.text)} />
+              ) : (
+                <figure class={layouts[block.layout]}>
+                  <img src={block.image} alt={block.caption ?? ""} loading="lazy" class="w-full" />
+                  {block.caption && <figcaption>{block.caption}</figcaption>}
+                </figure>
+              )
+            )}
+          </div>
+    </div>
   </div>
 </Layout>
