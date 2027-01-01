@@ -1,1 +1,11 @@
-{ "photos": [] }
+{
+  "photos": [
+    {
+      "image": "https://res.cloudinary.com/xjmsskev/image/upload/c_limit,h_2000,q_auto,w_2000/v1798624018/cld-sample-4.jpg",
+      "alt": "breakfast",
+      "tags": [
+        "градски"
+      ]
+    }
+  ]
+}
