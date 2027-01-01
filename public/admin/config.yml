@@ -105,7 +105,7 @@ collections:
           add_to_top: true
           fields:
             - { label: Photo, name: image, widget: image }
-            - { label: Description, name: alt, widget: string }
+            - { label: Description, name: alt, widget: string, required: false }
             - label: Topics
               name: tags
               widget: select

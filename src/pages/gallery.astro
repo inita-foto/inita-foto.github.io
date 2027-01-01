@@ -12,30 +12,46 @@ const topics = [...new Set(photos.flatMap((p) => p.tags ?? []))].sort();
 
 // ask Cloudinary for a smaller thumbnail
 const thumb = (url: string) => url.replace("/upload/", "/upload/c_limit,w_600,q_auto,f_auto/");
+
+const large = (url: string) =>
+  url.replace("/upload/", "/upload/c_limit,w_1800,h_1800,q_auto,f_auto/");
 ---
 <Layout>
-    <div class="grid gap-5 max-w-7xl mx-auto px-3 md:px-10 py-5">
-      <h1 class="text-3xl font-semi-bold text-light text-center">Галерия</h1>
+  <div class="grid gap-5 max-w-7xl mx-auto px-3 md:px-10 py-5">
+    <h1 class="text-3xl font-semi-bold text-light text-center">Галерия</h1>
 
-  <div class="flex gap-2 p-4">
-    {["all", ...topics].map((topic) => (
-      <button 
-        class="rounded-full border border-gray-600 px-3 py-1 text-sm text-gray-100 aria-pressed:bg-gray-100 aria-pressed:text-gray-900"
-        data-filter={topic} aria-pressed={topic === "all" ? "true" : "false"}>
-        {topic}
-      </button>
-    ))}
-  </div>
+    <div class="flex gap-2 p-4">
+      {["all", ...topics].map((topic) => (
+        <button 
+          class="rounded-full border border-gray-600 px-3 py-1 text-sm text-gray-100 aria-pressed:bg-gray-100 aria-pressed:text-gray-900"
+          data-filter={topic} aria-pressed={topic === "all" ? "true" : "false"}>
+          {topic}
+        </button>
+      ))}
+    </div>
 
-  <div class="grid grid-cols-2 md:grid-cols-3 gap-2">
-    {photos.map((p) => (
-      <figure data-tags={(p.tags ?? []).join(" ")}>
-        <img src={thumb(p.image)} alt={p.alt} loading="lazy"
-        class="border-4 border-black" />
-      </figure>
-    ))}
+    <div class="grid grid-cols-2 md:grid-cols-3 gap-2">
+      {photos.map((p) => (
+        <figure data-tags={(p.tags ?? []).join("|")}>
+          <button type="button" class="block w-full cursor-zoom-in" data-full={large(p.image)} data-alt={p.alt}>
+            <img src={thumb(p.image)} alt={p.alt} loading="lazy" class="w-full aspect-square object-cover" />
+          </button>
+        </figure>
+      ))}
+    </div>
   </div>
-  </div>
+  <dialog id="lightbox" class="m-auto max-w-[95vw] bg-transparent backdrop:bg-black/90">
+    <form method="dialog" class="flex justify-end">
+      <button class="p-2 text-3xl text-white" aria-label="Затвори">×</button>
+    </form>
+    <div class="relative">
+      <img id="lightbox-img" alt="" class="max-h-[85vh] max-w-full min-w-64 min-h-64 object-contain" />
+      <button type="button" id="prev" aria-label="Предишна снимка"
+        class="absolute left-2 top-1/2 -translate-y-1/2 size-11 rounded-full bg-black/50 text-2xl text-white">‹</button>
+      <button type="button" id="next" aria-label="Следваща снимка"
+        class="absolute right-2 top-1/2 -translate-y-1/2 size-11 rounded-full bg-black/50 text-2xl text-white">›</button>
+    </div>
+  </dialog>
 </Layout>
 
 <script>
@@ -52,4 +68,55 @@ const thumb = (url: string) => url.replace("/upload/", "/upload/c_limit,w_600,q_
       buttons.forEach((b) => b.setAttribute("aria-pressed", String(b === button)));
     });
   });
+
+
+  const lightbox = document.querySelector<HTMLDialogElement>("#lightbox")!;
+const lightboxImg = document.querySelector<HTMLImageElement>("#lightbox-img")!;
+const photoButtons = [...document.querySelectorAll<HTMLButtonElement>("[data-full]")];
+
+let current: HTMLButtonElement;
+
+// only the photos that the tag filter is showing
+const visible = () => photoButtons.filter((b) => !b.closest("figure")!.hidden);
+
+function show(button: HTMLButtonElement) {
+  current = button;
+  lightboxImg.src = button.dataset.full!;
+  lightboxImg.alt = button.dataset.alt ?? "";
+}
+
+// step is 1 for next, -1 for previous
+function move(step: number) {
+  const list = visible();
+  const index = (list.indexOf(current) + step + list.length) % list.length;
+  show(list[index]);
+}
+
+photoButtons.forEach((button) => {
+  button.addEventListener("click", () => {
+    show(button);
+    lightbox.showModal();
+  });
+});
+
+document.querySelector("#prev")!.addEventListener("click", () => move(-1));
+document.querySelector("#next")!.addEventListener("click", () => move(1));
+
+lightbox.addEventListener("keydown", (event) => {
+  if (event.key === "ArrowLeft") move(-1);
+  if (event.key === "ArrowRight") move(1);
+});
+
+// swipe on phones
+let startX = 0;
+lightbox.addEventListener("touchstart", (e) => (startX = e.touches[0].clientX), { passive: true });
+lightbox.addEventListener("touchend", (e) => {
+  const distance = e.changedTouches[0].clientX - startX;
+  if (Math.abs(distance) > 50) move(distance < 0 ? 1 : -1);
+});
+
+lightbox.addEventListener("click", (event) => {
+  if (event.target === lightbox) lightbox.close();
+});
+lightbox.addEventListener("close", () => lightboxImg.removeAttribute("src"));
 </script>
