@@ -1,6 +1,20 @@
 {
   "photos": [
     {
+      "image": "https://res.cloudinary.com/xjmsskev/image/upload/c_limit,h_2000,q_auto,w_2000/v1798624018/cld-sample-2.jpg",
+      "alt": "mountian",
+      "tags": [
+        "планина"
+      ]
+    },
+    {
+      "image": "https://res.cloudinary.com/xjmsskev/image/upload/c_limit,h_2000,q_auto,w_2000/v1798624018/cld-sample-3.jpg",
+      "alt": "basketball",
+      "tags": [
+        "градски"
+      ]
+    },
+    {
       "image": "https://res.cloudinary.com/xjmsskev/image/upload/c_limit,h_2000,q_auto,w_2000/v1798624018/cld-sample-4.jpg",
       "alt": "breakfast",
       "tags": [
