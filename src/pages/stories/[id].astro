@@ -3,6 +3,7 @@ import { getCollection, render } from "astro:content";
 import Layout from "@/layouts/Layout.astro";
 import { marked } from "marked";
 import {formatDate} from "@/utils/date"
+import NavLink from "@/components/NavLink.astro";
 
 const layouts = {
   full: "w-full",
@@ -31,7 +32,11 @@ const { story } = Astro.props;
     {story.data.tags?.length > 0 && (
       <ul class="not-prose flex flex-wrap justify-end gap-2">
         {story.data.tags.map((t) => (
-          <li class="rounded-full bg-gray-700 px-3 py-1 text-sm text-gray-100">{t}</li>
+          <li>
+            <NavLink href={`/stories?tag=${encodeURIComponent(t)}`} class="rounded-full bg-gray-700 px-3 py-1 text-sm text-gray-100">
+              {t}
+            </NavLink>
+          </li>
         ))}
       </ul>
     )}

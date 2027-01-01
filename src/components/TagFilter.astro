@@ -1,0 +1,46 @@
+---
+interface Props {
+  tags: string[];
+}
+const { tags } = Astro.props;
+---
+<div class="flex flex-wrap gap-2 py-4">
+  {["all", ...tags].map((tag) => (
+    <button
+      type="button"
+      data-filter={tag}
+      aria-pressed={tag === "all" ? "true" : "false"}
+      class="rounded-full border border-gray-600 px-3 py-1 text-sm text-gray-100 aria-pressed:bg-gray-100 aria-pressed:text-gray-900"
+    >
+      {tag === "all" ? "всички" : tag}
+    </button>
+  ))}
+</div>
+
+<script>
+  const buttons = document.querySelectorAll<HTMLButtonElement>("[data-filter]");
+  const items = document.querySelectorAll<HTMLElement>("[data-tags]");
+
+  function applyFilter(tag: string) {
+    items.forEach((item) => {
+      item.hidden = tag !== "all" && !item.dataset.tags!.split("|").includes(tag);
+    });
+    buttons.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.filter === tag)));
+  }
+
+  buttons.forEach((button) => {
+    button.addEventListener("click", () => {
+      const tag = button.dataset.filter!;
+      applyFilter(tag);
+
+      // keep the choice in the address bar, so it can be shared
+      const url = new URL(location.href);
+      if (tag === "all") url.searchParams.delete("tag");
+      else url.searchParams.set("tag", tag);
+      history.replaceState(null, "", url);
+    });
+  });
+
+  // apply ?tag=... when the page opens
+  applyFilter(new URLSearchParams(location.search).get("tag") ?? "all");
+</script>

@@ -4,22 +4,28 @@ import Layout from "@/layouts/Layout.astro";
 import Card from "@/components/Card.astro";
 import { getCover } from "@/utils/cover.js";
 import defaultImage from "@/data/park.jpg";
+import TagFilter from "@/components/TagFilter.astro";
 
-const stories = await getCollection("stories");
-stories.sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf()); // newest first
+const stories = (await getCollection("stories"))
+  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf()); // newest first
+
+const tags = [...new Set(stories.flatMap((s) => s.data.tags))]
+  .sort((a, b) => a.localeCompare(b, "bg"));
 ---
 <Layout>
-  <div class="grid gap-5 mx-auto px-3 md:px-10 py-5">
+    <div class="grid gap-5 max-w-7xl mx-auto px-3 md:px-10 py-5">
       <h1 class="text-3xl font-semi-bold text-light text-center">Истории</h1>
-     <ul class="mx-auto grid w-full max-w-7xl gap-6 md:grid-cols-3">
+      <TagFilter tags={tags} />
+     <ul class="mx-auto grid w-full gap-6 md:grid-cols-3">
       {stories.map((story) => (
-        <li>
-          <Card
-            url={`/stories/${story.id}`}
-            title={story.data.title}
-            image={getCover(story, defaultImage)}
-            date={story.data.date}
-          />
+        <li data-tags={story.data.tags.join("|")}>
+        <Card
+          title={story.data.title}
+          url={`/stories/${story.id}`}
+          image={getCover(story, defaultImage)}
+          date={story.data.date}
+        />
+
         </li>
       ))}
     </ul>
